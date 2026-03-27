@@ -1,0 +1,19 @@
+#!/bin/sh
+# Pre-commit hook: enforces code style before every commit
+# Place this file at .git/hooks/pre-commit and make it executable:
+#   cp .husky/pre-commit .git/hooks/pre-commit
+#   chmod +x .git/hooks/pre-commit
+
+echo "🔍 Running pre-commit checks..."
+
+# Run Checkstyle
+echo "→ Checking code style (Checkstyle)..."
+./mvnw checkstyle:check --no-transfer-progress -q
+if [ $? -ne 0 ]; then
+    echo "❌ Checkstyle violations found. Please fix formatting before committing."
+    echo "   Run: mvn checkstyle:check to see violations."
+    exit 1
+fi
+
+echo "✅ All pre-commit checks passed!"
+exit 0
